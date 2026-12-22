@@ -564,52 +564,69 @@ Poprawność implementacji równoległych zweryfikowano automatycznym skryptem `
 
 ## 5. Wyniki badań eksperymentalnych (tabele i wykresy)
 
-> **Instrukcja automatycznego uzupełnienia wyników po uruchomieniu na klastrze:**
-> 1. Uruchom testy wydajnościowe na klastrze: `sbatch scripts/slurm_benchmark.sh` (lub lokalnie: `bash scripts/run_benchmarks.sh`).
-> 2. Wygeneruj tabele, wykresy przyspieszenia/wydajności (po 2 krzywe na wykres: `MPI_Sendrecv` vs `Latency Hiding`) oraz zaktualizuj automatycznie tę sekcję raportu poleceniem:
->    ```bash
->    python3 scripts/analyze_results.py --input results/benchmarks.csv --out-dir results --update-report raport.md
->    ```
+> **Środowisko pomiarowe:** Klaster obliczeniowy w sali A226 (`mordor3.wi.pb.edu.pl`), węzły z procesorami Intel Core i9-14900KF (8 rdzeni P na węzeł), 192 GB RAM, sieć Gigabit Ethernet, Ubuntu 22.04 LTS, OpenMPI (`gcc -O3`). Każdy punkt pomiarowy to **mediana z 3 powtórzeń** po 500 iteracji (wzorzec `random`, bez zapisu PGM). Surowe dane: `results/benchmarks.csv`.
 
 <!-- BENCHMARK_RESULTS_START -->
-> **Środowisko pomiarowe (pomiar lokalny):** Intel Core i5-12450H (8 rdzeni fizycznych: 4P + 4E, 12 wątków), OpenMPI, `gcc -O3`, 500 iteracji, mediana z 2 powtórzeń (`results/local_benchmarks.csv`).
-
-### Plansza $N = 1024 \times 1024$ (500 iteracji, wzorzec `random`)
-
-Czas bazowy wersji szeregowej ($p = 1$): **$T_1 = 1.0558$ ms/iterację** (czas całkowity: `0.5279 s`).
-
-| Rdzenie ($p$) | `MPI_Sendrecv` [ms/iter] | `Latency Hiding` [ms/iter] | $S_{\text{sendrecv}}(p)$ | $S_{\text{nonblocking}}(p)$ | $E_{\text{sendrecv}}(p)$ | $E_{\text{nonblocking}}(p)$ |
-|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 0.6379 | 0.6193 | 1.655 | 1.705 | 0.828 (82.8%) | 0.852 (85.2%) |
-| 4 | 0.3812 | 0.3798 | 2.769 | 2.780 | 0.692 (69.2%) | 0.695 (69.5%) |
-| 8 | 0.2196 | 0.2100 | 4.807 | 5.027 | 0.601 (60.1%) | 0.628 (62.8%) |
-
 ### Plansza $N = 2048 \times 2048$ (500 iteracji, wzorzec `random`)
 
-Czas bazowy wersji szeregowej ($p = 1$): **$T_1 = 4.3799$ ms/iterację** (czas całkowity: `2.1900 s`).
+Czas bazowy wersji szeregowej ($p = 1$): **$T_1 = 1.2815$ ms/iterację** (czas całkowity: `0.6408 s`).
 
 | Rdzenie ($p$) | `MPI_Sendrecv` [ms/iter] | `Latency Hiding` [ms/iter] | $S_{\text{sendrecv}}(p)$ | $S_{\text{nonblocking}}(p)$ | $E_{\text{sendrecv}}(p)$ | $E_{\text{nonblocking}}(p)$ |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2.6317 | 2.5513 | 1.664 | 1.717 | 0.832 (83.2%) | 0.858 (85.8%) |
-| 4 | 1.5224 | 1.5032 | 2.877 | 2.914 | 0.719 (71.9%) | 0.728 (72.8%) |
-| 8 | 0.8478 | 0.8386 | 5.166 | 5.223 | 0.646 (64.6%) | 0.653 (65.3%) |
+| 8 | 0.1692 | 0.1701 | 7.572 | 7.535 | 0.946 (94.6%) | 0.942 (94.2%) |
+| 16 | 0.3242 | 0.2410 | 3.953 | 5.317 | 0.247 (24.7%) | 0.332 (33.2%) |
+| 24 | 0.2963 | 0.2411 | 4.325 | 5.314 | 0.180 (18.0%) | 0.221 (22.1%) |
+| 32 | 0.2836 | 0.2389 | 4.519 | 5.363 | 0.141 (14.1%) | 0.168 (16.8%) |
+| 48 | 0.3957 | 0.2247 | 3.239 | 5.704 | 0.067 (6.7%) | 0.119 (11.9%) |
+| 64 | 0.2886 | 0.2335 | 4.440 | 5.488 | 0.069 (6.9%) | 0.086 (8.6%) |
+
+![Przyspieszenie N=2048](results/speedup_N2048.svg)
+![Wydajność N=2048](results/efficiency_N2048.svg)
 
 ### Plansza $N = 4096 \times 4096$ (500 iteracji, wzorzec `random`)
 
-Czas bazowy wersji szeregowej ($p = 1$): **$T_1 = 16.6374$ ms/iterację** (czas całkowity: `8.3187 s`).
+Czas bazowy wersji szeregowej ($p = 1$): **$T_1 = 5.3348$ ms/iterację** (czas całkowity: `2.6674 s`).
 
 | Rdzenie ($p$) | `MPI_Sendrecv` [ms/iter] | `Latency Hiding` [ms/iter] | $S_{\text{sendrecv}}(p)$ | $S_{\text{nonblocking}}(p)$ | $E_{\text{sendrecv}}(p)$ | $E_{\text{nonblocking}}(p)$ |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 10.7312 | 10.2008 | 1.550 | 1.631 | 0.775 (77.5%) | 0.815 (81.5%) |
-| 4 | 6.2678 | 6.1963 | 2.654 | 2.685 | 0.664 (66.4%) | 0.671 (67.1%) |
-| 8 | 3.4833 | 3.3791 | 4.776 | 4.924 | 0.597 (59.7%) | 0.615 (61.5%) |
+| 8 | 0.7033 | 0.7076 | 7.585 | 7.539 | 0.948 (94.8%) | 0.942 (94.2%) |
+| 16 | 0.7459 | 0.5322 | 7.153 | 10.025 | 0.447 (44.7%) | 0.627 (62.7%) |
+| 24 | 0.6024 | 0.4774 | 8.856 | 11.175 | 0.369 (36.9%) | 0.466 (46.6%) |
+| 32 | 0.5465 | 0.4822 | 9.762 | 11.064 | 0.305 (30.5%) | 0.346 (34.6%) |
+| 48 | 0.5265 | 0.4654 | 10.132 | 11.464 | 0.211 (21.1%) | 0.239 (23.9%) |
+| 64 | 0.4915 | 0.3630 | 10.854 | 14.698 | 0.170 (17.0%) | 0.230 (23.0%) |
+
+![Przyspieszenie N=4096](results/speedup_N4096.svg)
+![Wydajność N=4096](results/efficiency_N4096.svg)
+
+### Plansza $N = 8192 \times 8192$ (500 iteracji, wzorzec `random`)
+
+Czas bazowy wersji szeregowej ($p = 1$): **$T_1 = 21.3393$ ms/iterację** (czas całkowity: `10.6697 s`).
+
+| Rdzenie ($p$) | `MPI_Sendrecv` [ms/iter] | `Latency Hiding` [ms/iter] | $S_{\text{sendrecv}}(p)$ | $S_{\text{nonblocking}}(p)$ | $E_{\text{sendrecv}}(p)$ | $E_{\text{nonblocking}}(p)$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 2.8599 | 2.8338 | 7.461 | 7.530 | 0.933 (93.3%) | 0.941 (94.1%) |
+| 16 | 1.7959 | 1.7404 | 11.882 | 12.261 | 0.743 (74.3%) | 0.766 (76.6%) |
+| 24 | 1.3253 | 1.2598 | 16.102 | 16.939 | 0.671 (67.1%) | 0.706 (70.6%) |
+| 32 | 1.1119 | 1.0364 | 19.192 | 20.591 | 0.600 (60.0%) | 0.643 (64.3%) |
+| 48 | 0.8724 | 0.8338 | 24.462 | 25.592 | 0.510 (51.0%) | 0.533 (53.3%) |
+| 64 | 0.7640 | 0.7143 | 27.930 | 29.873 | 0.436 (43.6%) | 0.467 (46.7%) |
+
+![Przyspieszenie N=8192](results/speedup_N8192.svg)
+![Wydajność N=8192](results/efficiency_N8192.svg)
 
 <!-- BENCHMARK_RESULTS_END -->
 
-### 5.1. Oczekiwane wnioski z porównania obu metod
+### 5.1. Wnioski z przeprowadzonych badań
 
-- **Wpływ rozmiaru planszy $N$**: Koszt obliczeń rośnie jak $O(N^2 / p)$, natomiast koszt komunikacji wierszy duchów jak $O(N)$ plus stałe opóźnienie sieciowe $2\alpha$. Dla większych wartości $N$ (np. $N = 8192$) stosunek obliczeń do komunikacji jest korzystniejszy, co przekłada się na wyższe przyspieszenie $S(p)$ i wolniejszy spadek wydajności $E(p)$ wraz ze wzrostem $p$.
-- **Przewaga *Latency Hiding* nad `MPI_Sendrecv`**: Przy większej liczbie procesów $p$ (zwłaszcza przy komunikacji międzywęzłowej w klastrze) nakładanie przesyłania wierszy brzegowych (`MPI_Isend`/`MPI_Irecv`) z obliczaniem wierszy wewnętrznych zmniejsza czas oczekiwania na sieć, podnosząc krzywą przyspieszenia i wydajności w porównaniu z wariantem blokującym `MPI_Sendrecv`. Dla bardzo małych pod-macierzy ($N/p$ niewielkie) przewaga maleje, ponieważ obliczenia wnętrza trwają krócej niż opóźnienie sieciowe.
+- **Skalowanie w obrębie 1 węzła ($p = 8$)**: Wszystkie rozmiary planszy osiągają niemal idealną wydajność **93.3% – 94.8%** ($S(8) \approx 7.5\times$), ponieważ komunikacja między procesami odbywa się w pamięci współdzielonej jednego węzła.
+- **Przejście na komunikację międzywęzłową ($p \ge 16$, Gigabit Ethernet)**:
+  - Dla małej planszy **$N = 2048$** czas obliczeń w iteracji jest bardzo krótki (~0.17 ms), więc narzut opóźnień sieciowych Gigabit Ethernet dominuje powyżej 1 węzła — przyspieszenie zatrzymuje się w okolicy $4.5\times$ (`MPI_Sendrecv`) i $5.5\times$ (`Latency Hiding`).
+  - Dla większych plansz (**$N = 4096$** i **$N = 8192$**) stosunek obliczeń $O(N^2/p)$ do komunikacji $O(N)$ jest znacznie korzystniejszy, dzięki czemu program skaluje się stabilnie aż do **64 rdzeni**, osiągając **$S(64) = 29.87\times$** ($E = 46.7\%$) dla $N = 8192$.
+- **Przewaga *Latency Hiding* nad `MPI_Sendrecv`**: Przy komunikacji sieciowej ($p \ge 16$) wersja nieblokująca (`MPI_Isend`/`MPI_Irecv` + obliczenia wnętrza + `MPI_Waitall`) wygrywa w **każdym punkcie pomiarowym**:
+  - dla $N = 2048, p = 48$: `0.2247 ms` vs `0.3957 ms` (**+76% wyższe przyspieszenie**),
+  - dla $N = 4096, p = 64$: `0.3630 ms` vs `0.4915 ms` ($14.70\times$ vs $10.85\times$, **+35% szybciej**),
+  - dla $N = 8192, p = 64$: `0.7143 ms` vs `0.7640 ms` ($29.87\times$ vs $27.93\times$, **+7% szybciej**).
 
 ---
 

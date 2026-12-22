@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" style="background:#ffffff;font-family:system-ui,-apple-system,sans-serif">
+<text x="340.0" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">Przyspieszenie S(p) — plansza N = 2048x2048 (klaster A226)</text>
+<line x1="68" y1="324.0" x2="652" y2="324.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58" y="328.0" text-anchor="end" font-size="11" fill="#4b5563">0.0</text>
+<line x1="68" y1="268.8" x2="652" y2="268.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58" y="272.8" text-anchor="end" font-size="11" fill="#4b5563">1.7</text>
+<line x1="68" y1="213.6" x2="652" y2="213.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58" y="217.6" text-anchor="end" font-size="11" fill="#4b5563">3.4</text>
+<line x1="68" y1="158.4" x2="652" y2="158.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58" y="162.4" text-anchor="end" font-size="11" fill="#4b5563">5.1</text>
+<line x1="68" y1="103.2" x2="652" y2="103.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58" y="107.2" text-anchor="end" font-size="11" fill="#4b5563">6.8</text>
+<line x1="68" y1="48.0" x2="652" y2="48.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58" y="52.0" text-anchor="end" font-size="11" fill="#4b5563">8.5</text>
+<line x1="68.0" y1="48" x2="68.0" y2="324" stroke="#f3f4f6" stroke-width="1"/>
+<text x="68.0" y="344" text-anchor="middle" font-size="11" fill="#4b5563">8</text>
+<line x1="151.4" y1="48" x2="151.4" y2="324" stroke="#f3f4f6" stroke-width="1"/>
+<text x="151.4" y="344" text-anchor="middle" font-size="11" fill="#4b5563">16</text>
+<line x1="234.9" y1="48" x2="234.9" y2="324" stroke="#f3f4f6" stroke-width="1"/>
+<text x="234.9" y="344" text-anchor="middle" font-size="11" fill="#4b5563">24</text>
+<line x1="318.3" y1="48" x2="318.3" y2="324" stroke="#f3f4f6" stroke-width="1"/>
+<text x="318.3" y="344" text-anchor="middle" font-size="11" fill="#4b5563">32</text>
+<line x1="485.1" y1="48" x2="485.1" y2="324" stroke="#f3f4f6" stroke-width="1"/>
+<text x="485.1" y="344" text-anchor="middle" font-size="11" fill="#4b5563">48</text>
+<line x1="652.0" y1="48" x2="652.0" y2="324" stroke="#f3f4f6" stroke-width="1"/>
+<text x="652.0" y="344" text-anchor="middle" font-size="11" fill="#4b5563">64</text>
+<line x1="68" y1="48" x2="68" y2="324" stroke="#374151" stroke-width="1.5"/>
+<line x1="68" y1="324" x2="652" y2="324" stroke="#374151" stroke-width="1.5"/>
+<text x="360.0" y="368" text-anchor="middle" font-size="12" fill="#374151">Liczba rdzeni MPI (p)</text>
+<text x="18" y="186.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 18 186.0)">Przyspieszenie S(p)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="68.0,77.6 151.4,195.4 234.9,183.2 318.3,176.9 485.1,218.6 652.0,179.5"/>
+<circle cx="68.0" cy="77.6" r="4" fill="#2563eb"/>
+<circle cx="151.4" cy="195.4" r="4" fill="#2563eb"/>
+<circle cx="234.9" cy="183.2" r="4" fill="#2563eb"/>
+<circle cx="318.3" cy="176.9" r="4" fill="#2563eb"/>
+<circle cx="485.1" cy="218.6" r="4" fill="#2563eb"/>
+<circle cx="652.0" cy="179.5" r="4" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="68.0,78.8 151.4,151.0 234.9,151.0 318.3,149.4 485.1,138.4 652.0,145.4"/>
+<circle cx="68.0" cy="78.8" r="4" fill="#dc2626"/>
+<circle cx="151.4" cy="151.0" r="4" fill="#dc2626"/>
+<circle cx="234.9" cy="151.0" r="4" fill="#dc2626"/>
+<circle cx="318.3" cy="149.4" r="4" fill="#dc2626"/>
+<circle cx="485.1" cy="138.4" r="4" fill="#dc2626"/>
+<circle cx="652.0" cy="145.4" r="4" fill="#dc2626"/>
+<rect x="82" y="60" width="175" height="52" rx="4" fill="#ffffff" fill-opacity="0.9" stroke="#e5e7eb"/>
+<line x1="92" y1="77" x2="114" y2="77" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="103" cy="77" r="3.5" fill="#2563eb"/>
+<text x="122" y="81" font-size="11" fill="#111827">MPI_Sendrecv</text>
+<line x1="92" y1="97" x2="114" y2="97" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="103" cy="97" r="3.5" fill="#dc2626"/>
+<text x="122" y="101" font-size="11" fill="#111827">Latency Hiding (Isend/Irecv)</text>
+</svg>
