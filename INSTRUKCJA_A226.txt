@@ -1,0 +1,97 @@
+================================================================================
+INSTRUKCJA URUCHOMIENIA NA KLASTRZE W SALI A226 (mordor3.wi.pb.edu.pl)
+================================================================================
+
+1. PRZYGOTOWANIE KATALOGU NA KLASTRZE (BARDZO WAZNE!)
+--------------------------------------------------------------------------------
+Wszystkie pliki MUSZA znajdowac sie w katalogu wspoldzielonym przez NFS:
+    /srv/grid/or/<twoj_katalog>
+NIE wrzucaj projektu do /home/..., bo wezly n1-n16 go nie zobacza!
+
+Na serwerze mordor3.wi.pb.edu.pl wykonaj:
+
+    mkdir -p /srv/grid/or/<twoj_katalog>
+    cd /srv/grid/or/<twoj_katalog>
+    git clone https://github.com/kolyasiquez/game-of-life-mpi-.git .
+
+(lub skopiuj swoj katalog przez scp do /srv/grid/or/<twoj_katalog>).
+Upewnij sie, ze skrypt ma prawo wykonania:
+
+    chmod +x a226_benchmark.sh
+
+
+2. SPRAWDZENIE STANU KLASTRA PRZED URUCHOMIENIEM
+--------------------------------------------------------------------------------
+    sinfo        # sprawdz ile wezlow (n1-n16) jest wolnych (idle)
+    squeue       # sprawdz kolejke zadan
+
+Kazdy wezel ma 8 rdzeni P (maksymalnie 16 x 8 = 128 rdzeni na caly klaster).
+
+
+3. CO I GDZIE MOŻESZ ZMIENIC W PLIKU a226_benchmark.sh
+--------------------------------------------------------------------------------
+Otworz a226_benchmark.sh (np. nano a226_benchmark.sh):
+
+a) Liczba rdzeni (linia 3 i linia 20):
+   Domyslnie:
+       #SBATCH -n 64
+       PROCS="8 16 24 32 48 64"
+
+   - Jesli chcesz przetestowac caly klaster (do 128 rdzeni) i wszystkie 16 wezlow
+     sa wolne (sprawdz `sinfo`), zmien na:
+       #SBATCH -n 128
+       PROCS="8 16 24 32 48 64 80 96 112 128"
+
+   - Jesli czesc wezlow jest zajeta (np. wolne tylko 4 wezly = 32 rdzenie), zmien na:
+       #SBATCH -n 32
+       PROCS="8 16 24 32"
+
+   ZASADA: najwieksza liczba w PROCS NIE moze przekraczac wartosci z `#SBATCH -n`!
+
+b) Rozmiary planszy i liczba iteracji (linie 19 i 21):
+       SIZES="2048 4096 8192"
+       ITERS=500
+       REPEATS=3
+
+   - Na szybki test (1-2 minuty) mozesz ustawic np.:
+       SIZES="1024 2048"
+       ITERS=100
+       REPEATS=1
+
+c) Limit czasu (linia 6):
+       #SBATCH --time=00:45:00
+   Jesli dodasz wiecej liczb w PROCS (do 128) lub wieksze N, mozesz zwiekszyc
+   np. do 01:00:00.
+
+
+4. ZLECENIE ZADANIA DO KOLEJKI SLURM I PODGLAD NA ZYWO
+--------------------------------------------------------------------------------
+    sbatch a226_benchmark.sh
+
+SLURM uruchamia zadanie w tle, wiec samo `sbatch` wypisze tylko numer zadania
+(np. `Submitted batch job 1234`). Aby widziec na zywo w konsoli co sie dzieje:
+
+    tail -f gol_bench_1234.out    # podglad postepu na zywo (wyjscie: Ctrl+C)
+
+(Ctrl+C zamyka tylko podglad — zadanie dalej sie liczy na klastrze!)
+
+Inne przydatne komendy:
+    squeue                        # status zadania (PD = czeka, R = dziala)
+    cat gol_bench_1234.err        # ewentualne bledy
+
+
+5. GDZIE SA WYNIKI (BEZ PYTHONA, CZYSTY TEKST + LICZBY)
+--------------------------------------------------------------------------------
+Po zakonczeniu zadania dostaniesz:
+  - results/summary.txt     -> gotowa tabela tekstowa: czas [ms/iter],
+                               przyspieszenie S(p) i wydajnosc E(p) [%]
+  - results/benchmarks.csv  -> surowe dane ze wszystkich uruchomien (mozesz
+                               zaimportowac do LibreOffice Calc / Excela)
+  - gol_bench_<ID>.out      -> pelny log z uruchomienia + ta sama tabela
+
+Wyswietlenie gotowej tabeli:
+    cat results/summary.txt
+
+(Opcjonalnie: pozniej na swoim lokalnym komputerze z Pythonem mozesz wrzucic
+results/benchmarks.csv do scripts/analyze_results.py, zeby wygenerowac wykresy
+PNG i automatycznie uzupelnic raport.md.)

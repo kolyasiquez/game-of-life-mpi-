@@ -1,0 +1,6 @@
+bin/
+frames/
+frames_*/
+verify_tmp/
+gol_bench_*.out
+gol_bench_*.err
